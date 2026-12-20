@@ -32,7 +32,11 @@ separately with `npm run dev`.
 
 ## Meeting checklist
 
-- [ ] Open **Decision library** to see the questions from the project register.
+The navigation follows three steps, **Review decisions**, **Meeting agenda**
+and **Handoff & history**. The decision browser includes search, topic and
+status filters. Select a question to open its review form.
+
+- [ ] Open **Review decisions** to see the questions from the project register.
   The app adds missing project questions automatically.
 - [ ] Choose **Import AI drafts** and select the downloaded or AI-prepared JSON.
   Existing IDs are kept unchanged.
@@ -41,7 +45,7 @@ separately with `npm run dev`.
 - [ ] Record outcomes, owners, notes and follow-up dates during discussion.
 - [ ] Mark an item **Decided** only after school staff approve the outcome.
 - [ ] Confirm approval and select **Finalize meeting**.
-- [ ] In **Meeting history**, download the decisions, tasks and meeting backup.
+- [ ] In **Handoff & history**, download the decisions, tasks and meeting backup.
 - [ ] Give the two Markdown files to the development assistant for review.
 
 Pending, deferred and needs-information items appear in the decision summary.

@@ -34,6 +34,8 @@ function App() {
   const [tutorialStep, setTutorialStep] = useState(0);
   const [selectedId, setSelectedId] = useState('');
   const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [confirmReload, setConfirmReload] = useState(false);
@@ -43,9 +45,15 @@ function App() {
   const [confirmed, setConfirmed] = useState(false);
   const draftInput = useRef<HTMLInputElement>(null);
   const backupInput = useRef<HTMLInputElement>(null);
-  const selected = store.reviews.find((r) => r.id === selectedId);
+  const detailRef = useRef<HTMLDivElement>(null);
   const agenda = store.reviews.filter((r) => r.selected);
-  const visible = store.reviews.filter((r) => filter === 'all' || r.status === filter);
+  const categories = [...new Set(store.reviews.map((r) => r.category))].sort();
+  const visible = store.reviews.filter((r) =>
+    (filter === 'all' || r.status === filter) &&
+    (categoryFilter === 'all' || r.category === categoryFilter) &&
+    [r.id, r.title, r.question, r.category].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
+  const selected = store.reviews.find((r) => r.id === selectedId) ??
+    (tab === 'decisions' && !newDraft ? visible[0] : undefined);
 
   useEffect(() => {
     if (isLoaded) {
@@ -81,6 +89,21 @@ function App() {
     setConfirmed(false);
   }
   function changeTab(next: Tab) { setTab(next); setSelectedId(''); setNewDraft(false); clearMessage(); }
+  function showDecision(id: string) {
+    setSelectedId(id); setNewDraft(false); clearMessage();
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      window.requestAnimationFrame(() => {
+        detailRef.current?.focus({ preventScroll: true });
+        detailRef.current?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      });
+    }
+  }
+  function filterStatus(status: string) {
+    setFilter(status); setCategoryFilter('all'); setSearch(''); changeTab('decisions');
+  }
   async function importFile(file: File | undefined, backup: boolean) {
     if (!file) return;
     clearMessage();
@@ -98,6 +121,7 @@ function App() {
   function addDraft(draft: DecisionDraft) {
     if (store.reviews.some((r) => r.id === draft.id)) { setError('That decision ID already exists.'); return; }
     setStore((old) => ({ ...old, reviews: [...old.reviews, emptyReview(draft)] }));
+    setFilter('all'); setCategoryFilter('all'); setSearch('');
     setNewDraft(false); setSelectedId(draft.id); clearMessage(); setNotice('Decision draft created.');
   }
   function finalize() {
@@ -187,15 +211,19 @@ function App() {
           </section></main>
         ) : (
           <main>
-            <div className="intro"><div className="eyebrow">School planning</div><h1>Decision review</h1>
-              <p>Prepare a meeting, record school decisions and export a development handoff.</p></div>
-            <div className="summary" aria-label="Decision status summary">{statuses.map((status) =>
-              <div className={'stat ' + status} key={status}><strong>{store.reviews.filter((r) => r.status === status).length}</strong><span>{statusLabels[status]}</span></div>)}</div>
-            <nav className="tabs" aria-label="Review sections">{([
-              ['decisions', 'Decision library'], ['agenda', 'Meeting agenda'], ['history', 'Meeting history'], ['tutorial', 'Help & tutorial'],
-            ] as [Tab, string][]).map(([id, label]) =>
-              <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => changeTab(id)}>{label}{id === 'agenda' ? ' (' + agenda.length + ')' : ''}</button>)}</nav>
-            <section className="panel shared-bar" aria-label="Workspace saving">
+            <div className="intro workspace-intro"><div><div className="eyebrow">School planning</div><h1>Decision review</h1>
+              <p>Review questions, prepare a meeting and share the approved handoff.</p></div>
+              <button className="help-link" aria-current={tab === 'tutorial' ? 'page' : undefined} onClick={() => changeTab('tutorial')}>Help & tutorial</button>
+            </div>
+            <nav className="workflow-nav" aria-label="Meeting workflow">{([
+              ['decisions', 'Review decisions', 'Explore and record outcomes'],
+              ['agenda', 'Meeting agenda', agenda.length + ' items selected'],
+              ['history', 'Handoff & history', 'Download finalized records'],
+            ] as [Tab, string, string][]).map(([id, label, description], index) =>
+              <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => changeTab(id)}>
+                <span className="step-number">{index + 1}</span><span><strong>{label}</strong><small>{description}</small></span>
+              </button>)}</nav>
+            <section className="shared-bar" aria-label="Workspace saving">
               <div><strong>{mode === 'local' ? 'Shared storage unavailable' : mode === 'conflict' ? 'Newer shared version available' : dirty ? 'Unsaved shared changes' : 'Shared workspace is up to date'}</strong>
                 <p className="muted">{mode === 'local' ? 'Changes are saved in this browser only.' : 'Save changes to make them available to other managers. Refresh to see their updates.'}</p></div>
               {mode !== 'local' && <div className="actions">
@@ -220,37 +248,62 @@ function App() {
               }}>Replace workspace</button><button onClick={() => setRestore(null)}>Cancel</button></div>
             </section>}
             {tab === 'decisions' && <>
+              <div className="section-heading"><div><div className="eyebrow">Step 1</div><h2>Decision library</h2>
+                <p className="muted">Select a question to review it, or add it to the meeting agenda.</p></div></div>
+              <div className="summary" aria-label="Filter by decision status">{statuses.map((status) =>
+                <button className={'stat ' + status + (filter === status ? ' stat-selected' : '')} key={status}
+                  aria-pressed={filter === status} onClick={() => filterStatus(filter === status ? 'all' : status)}>
+                  <strong>{store.reviews.filter((r) => r.status === status).length}</strong><span>{statusLabels[status]}</span>
+                </button>)}</div>
               <div className="toolbar"><div className="actions">
                 <button className="primary" onClick={() => { setNewDraft(true); setSelectedId(''); clearMessage(); }}>+ New decision</button>
                 <button onClick={() => draftInput.current?.click()}>Import AI drafts</button>
                 <a href="/project-decision-drafts.json" download>Project draft file</a>
-              </div><label className="filter">Status <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-                <option value="all">All statuses</option>{statuses.map((s) => <option key={s} value={s}>{statusLabels[s]}</option>)}
-              </select></label></div>
+              </div></div>
               {newDraft && <NewDecision onSave={addDraft} onCancel={() => setNewDraft(false)}/>}
               <div className="library">
-                <section className="panel list-panel"><h2>Decision library</h2>
-                  {!visible.length && <p>No decisions match this filter.</p>}
-                  {visible.map((r) => <div className={'list-card ' + (selectedId === r.id ? 'active' : '')} key={r.id}>
-                    <button className="card-select" onClick={() => { setSelectedId(r.id); setNewDraft(false); clearMessage(); }}>
+                <section className="panel list-panel">
+                  <div className="list-heading"><h3>Browse questions</h3><span>{visible.length} of {store.reviews.length}</span></div>
+                  <div className="list-filters">
+                    <label>Search<input type="search" placeholder="Title, ID or question" value={search}
+                      onChange={(e) => { setSearch(e.target.value); setSelectedId(''); }}/></label>
+                    <label>Status<select value={filter} onChange={(e) => { setFilter(e.target.value); setSelectedId(''); }}>
+                      <option value="all">All statuses</option>{statuses.map((s) => <option key={s} value={s}>{statusLabels[s]}</option>)}
+                    </select></label>
+                    <label>Topic<select value={categoryFilter} onChange={(e) => { setCategoryFilter(e.target.value); setSelectedId(''); }}>
+                      <option value="all">All topics</option>{categories.map((category) => <option key={category}>{category}</option>)}
+                    </select></label>
+                  </div>
+                  <div className="decision-list">
+                  {!visible.length && <p className="muted">No decisions match these filters.</p>}
+                  {visible.map((r) => <div className={'list-card ' + (selected?.id === r.id && tab === 'decisions' ? 'active' : '')} key={r.id}>
+                    <button className="card-select" aria-pressed={selected?.id === r.id && tab === 'decisions'} onClick={() => showDecision(r.id)}>
                       <span className="eyebrow">{r.id} · {r.category}</span><strong>{r.title}</strong>
                       <span className={'badge ' + r.status}>{statusLabels[r.status]}</span> <span className="priority">{r.priority} priority</span>
                     </button>
                     <label className="check"><input type="checkbox" checked={r.selected} onChange={(e) => updateReview(r.id, { selected: e.target.checked })}/> Add to agenda</label>
                   </div>)}
+                  </div>
                 </section>
-                {selected ? <ReviewForm key={selected.id} review={selected} update={(patch) => updateReview(selected.id, patch)}/>
-                  : <section className="panel empty"><h2>Review a decision</h2><p>Select a card to see its context, options and review form.</p></section>}
+                <div className="detail-pane" ref={detailRef} tabIndex={-1}>
+                  {selected ? <ReviewForm key={selected.id} review={selected} update={(patch) => updateReview(selected.id, patch)}/>
+                    : <section className="panel empty"><h2>Review a decision</h2><p>Select a card to see its context, options and review form.</p></section>}
+                </div>
               </div>
             </>}
-            {tab === 'agenda' && <section className="panel">
-              <h2>Meeting agenda</h2>
+            {tab === 'agenda' && <section className="agenda-workspace">
+              <div className="section-heading"><div className="eyebrow">Step 2</div><h2>Meeting agenda</h2>
+                <p className="muted">Set the meeting details, review selected questions and finalize the record.</p></div>
+              <div className="panel meeting-details"><h3>Meeting details</h3>
               <div className="fields"><label>Meeting title<input value={store.meeting.title} onChange={(e) => {
                 setStore((old) => ({ ...old, meeting: { ...old.meeting, title: e.target.value } })); setConfirmed(false);
               }}/></label><label>Meeting date<input type="date" value={store.meeting.date} onChange={(e) => {
                 setStore((old) => ({ ...old, meeting: { ...old.meeting, date: e.target.value } })); setConfirmed(false);
-              }}/></label></div>
-              {!agenda.length && <p>Add decisions from the library to build the agenda.</p>}
+              }}/></label></div></div>
+              <div className="agenda-columns"><div className="panel agenda-content">
+              <div className="list-heading"><h3>Questions for discussion</h3><span>{agenda.length} selected</span></div>
+              {!agenda.length && <div className="empty"><p>Add decisions from the library to build the agenda.</p>
+                <button onClick={() => changeTab('decisions')}>Browse decisions</button></div>}
               <div className="agenda-list">{agenda.map((r, index) => <div className="agenda-item" key={r.id}>
                 <span className="number">{index + 1}</span><div><strong>{r.id} · {r.title}</strong><p>{statusLabels[r.status]}</p></div>
                 <button onClick={() => setSelectedId(selectedId === r.id ? '' : r.id)}>{selectedId === r.id ? 'Close' : 'Review'}</button>
@@ -258,13 +311,21 @@ function App() {
               </div>)}</div>
               {selected && agenda.some((r) => r.id === selected.id) &&
                 <ReviewForm key={selected.id} review={selected} update={(patch) => updateReview(selected.id, patch)}/>}
+              <button onClick={() => changeTab('decisions')}>Add more questions</button>
+              </div><aside className="panel finalize-panel">
+              <div className="eyebrow">Meeting handoff</div><h3>Finalize meeting</h3>
+              <p className="muted">{agenda.filter((r) => r.status === 'decided').length} decided · {agenda.filter((r) => r.status !== 'decided').length} unresolved</p>
               <label className="check confirm"><input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)}/>
                 School staff have approved every item marked Decided.</label>
               <p className="muted">Pending, deferred and needs-information items stay in the summary. Only decided items produce implementation tasks.</p>
               <button className="primary" onClick={finalize}>Finalize meeting</button>
+              </aside></div>
             </section>}
-            {tab === 'history' && <section className="panel"><h2>Finalized meetings</h2>
-              {!store.history.length && <p>Finalize an agenda to create your first meeting record.</p>}
+            {tab === 'history' && <section className="history-workspace">
+              <div className="section-heading"><div className="eyebrow">Step 3</div><h2>Handoff & history</h2>
+                <p className="muted">Download the decisions and implementation tasks from finalized meetings.</p></div>
+              {!store.history.length && <div className="panel empty"><p>Finalize an agenda to create your first meeting record.</p>
+                <button className="primary" onClick={() => changeTab('agenda')}>Open meeting agenda</button></div>}
               {store.history.map((snapshot) => <article className="history-card" key={snapshot.id}>
                 <h3>{snapshot.title}</h3><p>{snapshot.date} · {snapshot.reviews.length} decisions</p>
                 <ul>{snapshot.reviews.map((r) => <li key={r.id}>{r.id} · {r.title} — {statusLabels[r.status]}</li>)}</ul>
@@ -289,12 +350,13 @@ function App() {
 
 function ReviewForm({ review: r, update }: { review: Review; update: (patch: Partial<Review>) => void }) {
   return <section className="panel review-form">
-    <div className="eyebrow">{r.id} · {r.category}</div><h2>{r.title}</h2>
-    <p className="question">{r.question}</p><p>{r.context}</p>
-    {!!r.options.length && <><h3>Options to discuss</h3><ul>{r.options.map((option, i) => <li key={i}>{option}</li>)}</ul></>}
+    <div className="review-heading"><div className="eyebrow">{r.id} · {r.category}</div><h2>{r.title}</h2>
+      <span className={'badge ' + r.status}>{statusLabels[r.status]}</span></div>
+    <div className="question-context"><p className="question">{r.question}</p><p className="muted">{r.context}</p></div>
+    {!!r.options.length && <div className="review-options"><h3>Options to discuss</h3><ul>{r.options.map((option, i) => <li key={i}>{option}</li>)}</ul></div>}
     <div className="recommendation"><strong>Suggested starting point</strong><p>{r.recommendation || 'No recommendation supplied.'}</p>
       <small>Suggested owner · {r.suggestedOwner || 'Not specified'}</small></div>
-    <h3>School review</h3>
+    <div className="review-fields"><h3>Record the school’s decision</h3>
     <label>Status<select value={r.status} onChange={(e) => update({ status: e.target.value as Status })}>
       {statuses.map((s) => <option key={s} value={s}>{statusLabels[s]}</option>)}</select></label>
     <label>{r.status === 'decided' ? 'Approved outcome' : 'Discussion outcome'}<textarea value={r.outcome}
@@ -302,10 +364,13 @@ function ReviewForm({ review: r, update }: { review: Review; update: (patch: Par
     <label>Decision owner<input value={r.owner} onChange={(e) => update({ owner: e.target.value })} placeholder="School representative or team"/></label>
     <label>Discussion notes<textarea value={r.notes} onChange={(e) => update({ notes: e.target.value })}/></label>
     <label>Follow-up date<input type="date" value={r.followUp} onChange={(e) => update({ followUp: e.target.value })}/></label>
-    <label>Proposed implementation tasks <small>One task per line. Adjust these to match the approved outcome.</small>
-      <textarea value={r.tasks.join('\n')} onChange={(e) => update({ tasks: e.target.value.split('\n') })}/></label>
+    <details className="task-details"><summary>Implementation tasks</summary>
+      <label>Proposed tasks <small>One task per line. Adjust these to match the approved outcome.</small>
+        <textarea value={r.tasks.join('\n')} onChange={(e) => update({ tasks: e.target.value.split('\n') })}/></label>
+    </details>
     <label className="check"><input type="checkbox" checked={r.selected} onChange={(e) => update({ selected: e.target.checked })}/> Include in meeting agenda</label>
     <p className="muted">Use Save shared changes to publish edits to the shared workspace. In browser-only mode, edits stay on this device.</p>
+    </div>
   </section>;
 }
 

@@ -6,7 +6,7 @@ const lessons: { title: string; text: string; steps: string[]; destination?: Wor
     text: 'The library contains the school questions from the project register. The summary cards count decisions by their current status.',
     steps: ['Select a decision card to read the question, context and suggested starting point.',
       'Use the Status filter to narrow the list. Add a new decision or import an AI draft when needed.'],
-    destination: 'decisions', action: 'Open decision library',
+    destination: 'decisions', action: 'Open review decisions',
   },
   {
     title: 'Record the school’s discussion',
@@ -34,11 +34,11 @@ const lessons: { title: string; text: string; steps: string[]; destination?: Wor
   },
   {
     title: 'Download the handoff',
-    text: 'Meeting history holds the finalized snapshots and their downloads.',
+    text: 'Handoff & history holds the finalized snapshots and their downloads.',
     steps: ['Download Decisions .md for the school’s decision summary.',
       'Download Tasks .md for the development assistant to implement approved work.',
       'Download the meeting backup if you need a copy of that meeting.'],
-    destination: 'history', action: 'Open meeting history',
+    destination: 'history', action: 'Open handoff & history',
   },
   {
     title: 'Share changes and keep a backup',

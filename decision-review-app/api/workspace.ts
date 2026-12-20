@@ -1,6 +1,6 @@
 import { neon } from '@neondatabase/serverless';
-import { authorizeWorkspaceRequest, markWorkspaceAccessGranted } from '../server/auth';
-import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from '../server/workspace';
+import { authorizeWorkspaceRequest, markWorkspaceAccessGranted } from '../server/auth.js';
+import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from '../server/workspace.js';
 
 let repository: WorkspaceRepository | undefined;
 function getRepository() {

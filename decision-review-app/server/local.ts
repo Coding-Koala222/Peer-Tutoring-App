@@ -2,8 +2,8 @@ import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import type { Plugin, ViteDevServer } from 'vite';
-import { authorizeWorkspaceRequest, markWorkspaceAccessGranted } from './auth';
-import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from './workspace';
+import { authorizeWorkspaceRequest, markWorkspaceAccessGranted } from './auth.js';
+import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from './workspace.js';
 
 function attachWorkspaceMiddleware(server: Pick<ViteDevServer, 'middlewares'>, getRepository: () => Promise<WorkspaceRepository>) {
   server.middlewares.use('/api/workspace', async (req, res) => {

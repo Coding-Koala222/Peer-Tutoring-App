@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { initialStore, mergeDrafts, parseDrafts, parseStore, type Store } from '../src/model';
+import { initialStore, mergeDrafts, parseDrafts, parseStore, type Store } from '../src/model.js';
 
 export type Query = (statement: string, values?: unknown[]) => Promise<Record<string, unknown>[]>;
 export interface SharedWorkspace { revision: number; store: Store }

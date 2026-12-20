@@ -1,8 +1,8 @@
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { GET, PUT } from '../api/workspace';
-import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from './workspace';
-import { initialStore } from '../src/model';
+import { GET, PUT } from '../api/workspace.js';
+import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from './workspace.js';
+import { initialStore } from '../src/model.js';
 
 const db = new PGlite();
 let repository: WorkspaceRepository;

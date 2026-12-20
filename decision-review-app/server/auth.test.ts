@@ -1,6 +1,6 @@
 import { jwtVerify } from 'jose';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { authorizeWorkspaceRequest, isVerifiedAllowedEmail } from './auth';
+import { authorizeWorkspaceRequest, isVerifiedAllowedEmail } from './auth.js';
 
 vi.mock('jose', () => ({
   createRemoteJWKSet: vi.fn(() => vi.fn()),

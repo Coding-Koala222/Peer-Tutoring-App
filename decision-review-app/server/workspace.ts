@@ -1,12 +1,11 @@
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
 import { initialStore, mergeDrafts, parseDrafts, parseStore, type Store } from '../src/model.js';
 
 export type Query = (statement: string, values?: unknown[]) => Promise<Record<string, unknown>[]>;
 export interface SharedWorkspace { revision: number; store: Store }
 
 async function seedWorkspace(): Promise<Store> {
-  const drafts = JSON.parse(await readFile(resolve(process.cwd(), 'public/project-decision-drafts.json'), 'utf8'));
+  const drafts = JSON.parse(await readFile(new URL('../public/project-decision-drafts.json', import.meta.url), 'utf8'));
   return mergeDrafts(initialStore(), parseDrafts(drafts));
 }
 

@@ -47,6 +47,23 @@ describe('shared workspace', () => {
     expect((await workspaceResponse(new Request('http://localhost/api/workspace'), repository)).status).toBe(200);
   });
 
+  it('seeds project decisions from the server module location', async () => {
+    let document: unknown;
+    const seededRepository = createWorkspaceRepository(async (statement, values = []) => {
+      if (statement.startsWith('INSERT INTO decision_workspace')) {
+        document = JSON.parse(String(values[1]));
+      }
+      if (statement.startsWith('SELECT revision, document')) {
+        return [{ revision: 1, document }];
+      }
+      return [];
+    });
+
+    const result = await seededRepository.read();
+
+    expect(result.store.reviews.some((review) => review.id === 'O05')).toBe(true);
+  });
+
   it('logs database failures and reports unavailable shared storage', async () => {
     const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const failingRepository = createWorkspaceRepository(async () => {

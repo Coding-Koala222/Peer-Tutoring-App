@@ -56,7 +56,8 @@ export async function workspaceResponse(request: Request, repository: WorkspaceR
     const saved = await repository.save(Number(payload.revision), store);
     if (!saved) return Response.json({ error: 'Another workspace revision has been saved.' }, { status: 409, headers });
     return Response.json(saved, { headers });
-  } catch {
+  } catch (error) {
+    console.error('Decision Review shared workspace request failed.', error);
     return Response.json({ error: 'Shared storage is currently unavailable.' }, { status: 503, headers });
   }
 }

@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { GET, PUT } from '../api/workspace.js';
 import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from './workspace.js';
 import { initialStore } from '../src/model.js';
@@ -13,6 +13,7 @@ beforeAll(() => {
   );
 });
 afterAll(async () => { await db.close(); });
+afterEach(() => { vi.restoreAllMocks(); });
 
 describe('shared workspace', () => {
   it('requires authentication for both API methods', async () => {
@@ -44,5 +45,24 @@ describe('shared workspace', () => {
     expect((await put({ revision: current.revision - 1, store: current.store })).status).toBe(409);
     expect((await put({ revision: current.revision, store: {} })).status).toBe(400);
     expect((await workspaceResponse(new Request('http://localhost/api/workspace'), repository)).status).toBe(200);
+  });
+
+  it('logs database failures and reports unavailable shared storage', async () => {
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const failingRepository = createWorkspaceRepository(async () => {
+      throw new Error('database connection failed');
+    }, async () => initialStore());
+
+    const response = await workspaceResponse(
+      new Request('https://review.vercel.app/api/workspace'),
+      failingRepository,
+    );
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: 'Shared storage is currently unavailable.' });
+    expect(logError).toHaveBeenCalledWith(
+      'Decision Review shared workspace request failed.',
+      expect.any(Error),
+    );
   });
 });

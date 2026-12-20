@@ -15,7 +15,16 @@ function getRepository() {
 async function handle(request: Request) {
   const accessFailure = await authorizeWorkspaceRequest(request);
   if (accessFailure) return accessFailure;
-  const db = getRepository();
+  let db: WorkspaceRepository | undefined;
+  try {
+    db = getRepository();
+  } catch (error) {
+    console.error('Decision Review database client initialization failed.', error);
+    return markWorkspaceAccessGranted(Response.json(
+      { error: 'Shared storage is not configured correctly.' },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } },
+    ));
+  }
   if (!db) return markWorkspaceAccessGranted(Response.json(
     { error: 'Shared storage is not configured.' },
     { status: 503, headers: { 'Cache-Control': 'no-store' } },

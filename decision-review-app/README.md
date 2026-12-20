@@ -15,6 +15,9 @@ npm run dev
 Open the address printed by Vite. Run `npm run check` to build and test the app.
 The production output is in `dist/`.
 
+Choose **Help & tutorial** in the app for a guided walkthrough of the library,
+review forms, agenda, finalization, downloads and workspace backups.
+
 From the repository root, you can also run
 
 ```sh

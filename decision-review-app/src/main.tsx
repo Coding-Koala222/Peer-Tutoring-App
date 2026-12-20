@@ -5,9 +5,10 @@ import {
   statusLabels, taskMarkdown, type DecisionDraft, type Priority, type Review, type Snapshot, type Status, type Store,
 } from './model';
 import './style.css';
+import { Tutorial } from './Tutorial';
 
 const storageKey = 'maybeck-decision-review-v1';
-type Tab = 'decisions' | 'agenda' | 'history';
+type Tab = 'decisions' | 'agenda' | 'history' | 'tutorial';
 const statuses = Object.keys(statusLabels) as Status[];
 
 function loadStore(): Store {
@@ -32,6 +33,7 @@ function exportSnapshot(snapshot: Snapshot) {
 function App() {
   const [store, setStore] = useState<Store>(loadStore);
   const [tab, setTab] = useState<Tab>('decisions');
+  const [tutorialStep, setTutorialStep] = useState(0);
   const [selectedId, setSelectedId] = useState('');
   const [filter, setFilter] = useState('all');
   const [notice, setNotice] = useState('');
@@ -116,12 +118,13 @@ function App() {
       <div className="summary" aria-label="Decision status summary">{statuses.map((status) =>
         <div className={'stat ' + status} key={status}><strong>{store.reviews.filter((r) => r.status === status).length}</strong><span>{statusLabels[status]}</span></div>)}</div>
       <nav className="tabs" aria-label="Review sections">{([
-        ['decisions', 'Decision library'], ['agenda', 'Meeting agenda'], ['history', 'Meeting history'],
+        ['decisions', 'Decision library'], ['agenda', 'Meeting agenda'], ['history', 'Meeting history'], ['tutorial', 'Help & tutorial'],
       ] as [Tab, string][]).map(([id, label]) =>
         <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => changeTab(id)}>{label}{id === 'agenda' ? ' (' + agenda.length + ')' : ''}</button>)}</nav>
       {storageError && <p className="alert" role="alert">Browser storage is unavailable. Download a backup before leaving.</p>}
       {libraryError && <p className="alert" role="alert">The project decision library could not be loaded. Reload the page or import the project draft file manually.</p>}
       {notice && <p className="notice" role="status">{notice}</p>}
+      {tab === 'tutorial' && <Tutorial step={tutorialStep} setStep={setTutorialStep} navigate={changeTab}/>}
       {error && <p className="alert" role="alert">{error}</p>}
       {restore && <section className="panel">
         <h2>Restore workspace?</h2><p>This replaces the current browser workspace with the selected backup.</p>

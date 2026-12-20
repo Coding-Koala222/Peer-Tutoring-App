@@ -14,6 +14,7 @@ body { margin: 0; min-width: 320px; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; color: var(--berry); background: var(--paper); border: 1px solid #d7c8e4; border-radius: 10px; padding: .55rem .85rem; font-weight: 650; }
 button:hover { background: #f0e6ff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #8057bd; outline-offset: 3px; }
 button.primary { background: var(--berry); color: white; border-color: var(--berry); }
 button.primary:hover { background: #57358c; }
@@ -81,8 +82,20 @@ ul { margin: .35rem 0; padding-left: 1.3rem; }
 .alert { background: #ffe1db; color: #83352c; }
 .empty { color: var(--muted); }
 .empty h2 { color: var(--ink); margin-bottom: .4rem; }
+.tutorial { display: grid; gap: .9rem; }
+.tutorial-progress { display: grid; gap: .3rem; color: var(--muted); font-size: .9rem; }
+.tutorial-progress progress { width: 100%; height: 10px; accent-color: var(--berry); }
+.tutorial-layout { display: grid; grid-template-columns: minmax(190px, .8fr) minmax(0, 1.8fr); gap: 1.2rem; }
+.tutorial-steps, .tutorial-lesson { display: grid; align-content: start; gap: .65rem; }
+.tutorial-steps button { text-align: left; }
+.tutorial-steps button[aria-current] { background: #e2d4ff; border-color: var(--berry); }
+.tutorial-lesson { background: #f7efe4; border-radius: 12px; padding: 1rem; justify-items: start; }
+.tutorial-lesson h3 { margin: 0; font-size: 1.2rem; }
+.tutorial-lesson ol { margin: .3rem 0; padding-left: 1.4rem; }
+.tutorial-lesson li { margin: .4rem 0; }
+.tutorial-actions { margin-top: .5rem; }
 @media (max-width: 720px) {
-  .library, .fields { grid-template-columns: 1fr; }
+  .library, .fields, .tutorial-layout { grid-template-columns: 1fr; }
   .summary { grid-template-columns: repeat(2, 1fr); }
   main { padding: 1.4rem .9rem 2rem; }
   .panel, .footer { padding: 1rem; }

@@ -78,6 +78,7 @@ ul { margin: .35rem 0; padding-left: 1.3rem; }
 .confirm { margin: 1rem 0; }
 .history-card { border-top: 1px solid var(--line); padding: 1rem 0; display: grid; gap: .5rem; }
 .footer { margin-top: 1.5rem; }
+.shared-bar { display: grid; gap: .65rem; margin-bottom: 1rem; }
 .notice, .alert { border-radius: 10px; padding: .7rem 1rem; margin: .7rem 0; background: #dcf2e6; }
 .alert { background: #ffe1db; color: #83352c; }
 .empty { color: var(--muted); }

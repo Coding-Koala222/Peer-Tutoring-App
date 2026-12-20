@@ -55,7 +55,8 @@ Use **Pending** for unanswered questions. Avoid student names and private record
 | O02 | Who handles support, scheduling disputes, service problems and recovery? | School and technical owners are to be named before the pilot. | Pending |
 | O03 | Who reviews pilot feedback and decides whether the pilot can launch? | Review fictional workflows with representatives of all three roles using [the pilot guide](pilot-guide.md). School review remains pending. | Pending |
 | O04 | Which optional features are worth adding, such as goals, check-ins or partnership feedback? | Defer optional features until the core workflow is validated. | Pending |
-| O05 | Who owns the Decision Review app, meeting backups and shared records? Is browser-local storage sufficient? | The standalone app uses local browser drafts and file exchange. Vercel is the proposed host. Shared editing and record ownership need school review. | Pending |
+| O05 | Who owns the Decision Review app, meeting backups and shared records? Is browser-local storage sufficient? | The app supports a shared PostgreSQL workspace and local drafts. Vercel and Neon are proposed for hosting and storage. Firebase Authentication and server-side checks restrict shared workspace access to verified `@maybeckhs.org` accounts. School ownership and record handling remain pending. | Pending |
+| O06 | Should Decision Review require verified email on the school domain or Google Workspace organization-level SSO? | The prototype uses Firebase Authentication and checks for a verified `@maybeckhs.org` email. This is a technical working assumption, not school approval or proof of Workspace membership. | Pending |
 
 ## Phase 6 feature decisions
 

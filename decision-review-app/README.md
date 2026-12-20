@@ -13,7 +13,9 @@ npm run dev
 ```
 
 Open the address printed by Vite. Run `npm run check` to build and test the app.
-The production output is in `dist/`.
+The production output is in `dist/`. `npm run preview` serves that build along
+with the local API middleware and embedded workspace database. Use the Firebase
+web app configuration for local development and Vercel.
 
 Choose **Help & tutorial** in the app for a guided walkthrough of the library,
 review forms, agenda, finalization, downloads and workspace backups.
@@ -48,11 +50,73 @@ snapshot of the reviewed content. Later edits can be finalized as a new snapshot
 
 ## Working with files
 
-The workspace is saved in the current browser on the current device. Staff
-devices do not share changes. Use **Export workspace** for a full backup,
-including history. **Restore backup** replaces the current workspace after
-confirmation. A meeting backup contains only that meeting's agenda and snapshot.
-Keep backups in a location approved by the school and avoid private student data.
+With shared storage available, use **Save shared changes** to publish the current
+workspace. Other managers select **Load latest** to see the saved revision.
+Edits are kept as a browser draft until saved. If two managers edit the same
+revision, the second save is rejected. Export the draft, load the latest version
+and re-enter the relevant changes. The app retains the draft across reloads.
+
+**Review earlier browser workspace** lets you open a workspace saved by the
+previous browser-only version. Restoring a backup replaces the working copy.
+Saving that copy replaces the shared workspace, so review it carefully first.
+Use **Export workspace** for a full backup, including history. A meeting backup
+contains only that meeting's agenda and snapshot.
+
+When shared storage is unavailable the app clearly labels browser-only mode.
+Changes in that mode stay on the current device. Keep backups in a location
+approved by the school and avoid private student data.
+
+## Shared PostgreSQL storage
+
+Local `npm run dev` starts an embedded PostgreSQL database under
+`.data/decision-review`. Open the same Vite address in two browser windows to
+try saving and loading shared revisions. The database is local to the machine.
+
+For Vercel, connect a Neon PostgreSQL database through the Vercel Marketplace and
+set its connection string as `DATABASE_URL` for the intended deployment
+environment. The Vercel function creates the workspace table and seeds the
+project questions on first use. Keep production and preview databases separate
+when their data should differ. See [Vercel Postgres integrations](https://vercel.com/docs/postgres)
+and [Neon's driver documentation](https://neon.com/docs/serverless/serverless-driver).
+
+## Authentication and access
+
+The app uses Firebase Authentication with Google sign-in. The shared-workspace
+API verifies Firebase ID-token signatures, issuer and audience on the server,
+then checks that the token contains a verified email on the exact
+`maybeckhs.org` domain. Signed-out and unauthorized sessions cannot read or
+save shared workspace data. Browser-only fallback is available only after the
+server verifies the user's access. No Firebase service-account private key is
+needed by the app.
+
+Create a Firebase project and register a web app. In Firebase Console, enable
+Google under **Authentication → Sign-in method**. Under **Authentication →
+Settings → Authorized domains**, add the app's hostname, such as
+`your-project.vercel.app`, plus `localhost` for local use. These are website
+hostnames, not user email domains. Firebase allows the Vercel default domain;
+no custom DNS domain is required.
+
+Copy the web app's configuration into `.env` using the names in
+[`.env.example`](./.env.example). `VITE_FIREBASE_PROJECT_ID` and
+`FIREBASE_PROJECT_ID` must be the same project ID. `FIREBASE_ALLOWED_EMAIL_DOMAIN`
+is optional and defaults to `maybeckhs.org`. The ID-token verifier uses Google's
+public signing keys, so there is no server private key to create or copy.
+
+In Vercel, set `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`,
+`VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, and `FIREBASE_PROJECT_ID`
+from that same Firebase web app. Set `FIREBASE_ALLOWED_EMAIL_DOMAIN` to
+`maybeckhs.org` if you want to make the default explicit. Configure variables
+for the Vercel environments you use, add each deployed hostname to Firebase's
+Authorized domains, and redeploy after changing variables. The Firebase
+project ID and web API key are client configuration; do not place private
+credentials in `VITE_` variables.
+
+This is an email-domain restriction, not proof of Google Workspace
+organization membership. Users outside the allowed domain may be able to
+complete Google sign-in, but the server denies access to shared workspace data.
+If the school requires organization-level SSO or controlled account
+provisioning, confirm that requirement with the school's Google Workspace
+administrator before the pilot.
 
 ## AI draft format
 
@@ -100,6 +164,6 @@ Create a Vercel project for this repository and set its root directory to
 build command and `dist` as the output directory. Vercel can install the
 dependencies from this folder's lockfile. The tutoring app can remain local.
 
-This version uses browser-local storage and file exchange. It does not include
-shared editing or a hosted database. Confirm the school's hosting plan and
-data-handling requirements before using it for school records.
+Shared storage requires a configured Neon database. Add the deployed Vercel
+hostname to Firebase Authentication's Authorized domains. Confirm the school's
+hosting plan and data-handling requirements before using it for school records.

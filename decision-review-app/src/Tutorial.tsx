@@ -10,7 +10,7 @@ const lessons: { title: string; text: string; steps: string[]; destination?: Wor
   },
   {
     title: 'Record the school’s discussion',
-    text: 'The review form saves changes in this browser as you type. Suggested recommendations are starting points for discussion.',
+    text: 'Suggested recommendations are starting points for discussion. Save shared changes to publish your working copy to the shared workspace.',
     steps: ['Choose Pending, Needs information, Deferred or Decided.',
       'Record the outcome, decision owner, notes and any follow-up date.',
       'Use Decided only after school staff approve the outcome. Adjust proposed tasks to match it.'],
@@ -41,9 +41,11 @@ const lessons: { title: string; text: string; steps: string[]; destination?: Wor
     destination: 'history', action: 'Open meeting history',
   },
   {
-    title: 'Keep a workspace backup',
-    text: 'This app saves the workspace in your current browser. Other devices do not automatically receive changes.',
-    steps: ['Use Export workspace at the bottom of the page to download all drafts and history.',
+    title: 'Share changes and keep a backup',
+    text: 'Save shared changes to make your updates available to other managers. Use Load latest to see their saved changes.',
+    steps: ['If another manager saved first, export your draft before loading the latest version. Review and re-enter any missing changes.',
+      'Use Export workspace at the bottom of the page to download all drafts and history.',
+      'When shared storage is unavailable, changes stay in this browser.',
       'Use Restore backup to load a saved workspace. Review the replacement prompt first.',
       'Keep backups in a school-approved location and avoid private student information.'],
   },

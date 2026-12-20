@@ -1,0 +1,26 @@
+import { neon } from '@neondatabase/serverless';
+import { authorizeWorkspaceRequest, markWorkspaceAccessGranted } from '../server/auth';
+import { createWorkspaceRepository, workspaceResponse, type WorkspaceRepository } from '../server/workspace';
+
+let repository: WorkspaceRepository | undefined;
+function getRepository() {
+  if (!process.env.DATABASE_URL) return undefined;
+  if (!repository) {
+    const sql = neon(process.env.DATABASE_URL);
+    repository = createWorkspaceRepository(async (statement, values = []) => await sql.query(statement, values));
+  }
+  return repository;
+}
+
+async function handle(request: Request) {
+  const accessFailure = await authorizeWorkspaceRequest(request);
+  if (accessFailure) return accessFailure;
+  const db = getRepository();
+  if (!db) return markWorkspaceAccessGranted(Response.json(
+    { error: 'Shared storage is not configured.' },
+    { status: 503, headers: { 'Cache-Control': 'no-store' } },
+  ));
+  return markWorkspaceAccessGranted(await workspaceResponse(request, db));
+}
+export const GET = handle;
+export const PUT = handle;

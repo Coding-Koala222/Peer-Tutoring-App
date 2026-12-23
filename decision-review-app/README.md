@@ -54,11 +54,18 @@ snapshot of the reviewed content. Later edits can be finalized as a new snapshot
 
 ## Working with files
 
-With shared storage available, use **Save shared changes** to publish the current
-workspace. Other managers select **Load latest** to see the saved revision.
-Edits are kept as a browser draft until saved. If two managers edit the same
-revision, the second save is rejected. Export the draft, load the latest version
-and re-enter the relevant changes. The app retains the draft across reloads.
+With shared storage available, edits are saved automatically after a short pause.
+While the app is open and you are not editing, it checks for newer shared
+revisions every few seconds and loads them automatically. **Save now** and
+**Load latest** remain available for manual sync.
+Temporary save failures retry automatically, while the browser draft remains
+available.
+
+If another manager saves while you are editing, the app preserves your browser
+draft and does not overwrite the newer shared revision. Export your draft, load
+the latest version and re-enter the relevant changes. The app retains the draft
+across reloads. Automatic sync requires a working connection to shared storage;
+browser-only mode continues saving on this device.
 
 **Review earlier browser workspace** lets you open a workspace saved by the
 previous browser-only version. Restoring a backup replaces the working copy.

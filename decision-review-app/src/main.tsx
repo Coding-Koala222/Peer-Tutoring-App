@@ -224,10 +224,12 @@ function App() {
                 <span className="step-number">{index + 1}</span><span><strong>{label}</strong><small>{description}</small></span>
               </button>)}</nav>
             <section className="shared-bar" aria-label="Workspace saving">
-              <div><strong>{mode === 'local' ? 'Shared storage unavailable' : mode === 'conflict' ? 'Newer shared version available' : dirty ? 'Unsaved shared changes' : 'Shared workspace is up to date'}</strong>
-                <p className="muted">{mode === 'local' ? 'Changes are saved in this browser only.' : 'Save changes to make them available to other managers. Refresh to see their updates.'}</p></div>
+              <div><strong>{mode === 'local' ? 'Shared storage unavailable' : mode === 'conflict' ? 'Newer shared version available' : busy ? 'Syncing workspace…' : dirty ? 'Changes will save automatically' : 'Shared workspace is up to date'}</strong>
+                <p className="muted">{mode === 'local' ? 'Changes are saved in this browser only.' : mode === 'conflict'
+                  ? 'Your draft is preserved. Export it before loading the latest version.'
+                  : 'Changes save automatically. New versions load while this page is open and you are not editing.'}</p></div>
               {mode !== 'local' && <div className="actions">
-                <button className="primary" disabled={!dirty || busy || mode === 'conflict'} onClick={() => void save()}>Save shared changes</button>
+                <button className="primary" disabled={!dirty || busy || mode === 'conflict'} onClick={() => void save()}>Save now</button>
                 <button disabled={busy} onClick={() => dirty ? setConfirmReload(true) : void reload()}>Load latest</button>
                 {previousBrowserWorkspace() && <button onClick={() => setRestore(previousBrowserWorkspace())}>Review earlier browser workspace</button>}
               </div>}
@@ -369,7 +371,7 @@ function ReviewForm({ review: r, update }: { review: Review; update: (patch: Par
         <textarea value={r.tasks.join('\n')} onChange={(e) => update({ tasks: e.target.value.split('\n') })}/></label>
     </details>
     <label className="check"><input type="checkbox" checked={r.selected} onChange={(e) => update({ selected: e.target.checked })}/> Include in meeting agenda</label>
-    <p className="muted">Use Save shared changes to publish edits to the shared workspace. In browser-only mode, edits stay on this device.</p>
+    <p className="muted">Edits save automatically to the shared workspace. In browser-only mode, they stay on this device.</p>
     </div>
   </section>;
 }

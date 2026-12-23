@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFirebaseAuth } from './firebaseAuth';
 import { initialStore, parseStore, type Store } from './model';
 
 const browserKey = 'maybeck-decision-review-v1';
 const draftKey = 'maybeck-shared-workspace-draft-v1';
+const autoSaveDelay = 900;
+const refreshInterval = 4000;
+const saveRetryDelay = 3000;
 type Mode = 'loading' | 'shared' | 'local' | 'conflict' | 'denied' | 'unavailable';
 interface Shared { revision: number; store: Store }
 
@@ -58,6 +61,18 @@ export function useWorkspace() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [storageError, setStorageError] = useState(false);
+  const [failedSave, setFailedSave] = useState('');
+  const [saveRetries, setSaveRetries] = useState(0);
+  const storeRef = useRef(store);
+  const modeRef = useRef(mode);
+  const revisionRef = useRef(revision);
+  const baselineRef = useRef(baseline);
+  const busyRef = useRef(busy);
+  storeRef.current = store;
+  modeRef.current = mode;
+  revisionRef.current = revision;
+  baselineRef.current = baseline;
+  busyRef.current = busy;
   const dirty = (mode === 'shared' || mode === 'conflict') && JSON.stringify(store) !== baseline;
 
   useEffect(() => {
@@ -116,10 +131,11 @@ export function useWorkspace() {
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
 
-  async function save() {
+  const save = useCallback(async () => {
     if (mode !== 'shared' || !dirty || busy) return;
-    setBusy(true); setMessage('');
+    setBusy(true); setMessage(''); setFailedSave('');
     const submitted = store;
+    const submittedJson = JSON.stringify(submitted);
     try {
       const response = await requestWorkspace(getToken, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
@@ -142,22 +158,29 @@ export function useWorkspace() {
       }
       const saved = await response.json();
       setRevision(saved.revision);
-      setBaseline(JSON.stringify(submitted));
-      setMessage('Saved to the shared workspace.');
+      setBaseline(submittedJson);
+      setFailedSave('');
+      setSaveRetries(0);
+      setMessage('Changes saved to the shared workspace.');
     } catch (error) {
       if (error instanceof WorkspaceRequestError && (error.status === 401 || error.status === 403)) {
         setMode('denied');
         setMessage('Your account no longer has access to this workspace.');
       } else {
-        setMessage('Could not save. Your draft remains in this browser. Reload the latest version before retrying if the outcome is uncertain.');
+        setFailedSave(submittedJson);
+        setSaveRetries((retries) => retries + 1);
+        setMessage('Could not save. Your draft remains in this browser; the app will retry automatically.');
       }
     } finally { setBusy(false); }
-  }
-  async function reload() {
+  }, [busy, dirty, getToken, mode, revision, store]);
+
+  const reload = useCallback(async () => {
     setBusy(true); setMessage('');
     try {
       const shared = await readShared(getToken);
       setStore(shared.store); setRevision(shared.revision); setBaseline(JSON.stringify(shared.store));
+      setFailedSave('');
+      setSaveRetries(0);
       setMode('shared'); setMessage('Loaded the latest shared workspace.');
     } catch (error) {
       if (error instanceof WorkspaceRequestError && (error.status === 401 || error.status === 403)) {
@@ -173,6 +196,65 @@ export function useWorkspace() {
       }
     }
     finally { setBusy(false); }
-  }
+  }, [getToken]);
+
+  useEffect(() => {
+    if (mode !== 'shared' || !dirty || busy) return;
+    const retryingSameDraft = failedSave === JSON.stringify(store);
+    const delay = retryingSameDraft
+      ? Math.min(saveRetryDelay * 2 ** Math.min(saveRetries - 1, 4), 48000)
+      : autoSaveDelay;
+    const timeout = window.setTimeout(() => { void save(); }, delay);
+    return () => window.clearTimeout(timeout);
+  }, [busy, dirty, failedSave, mode, save, saveRetries, store]);
+
+  useEffect(() => {
+    if (mode !== 'shared' || dirty || busy) return;
+    let active = true;
+    let checking = false;
+    const checkForUpdates = async () => {
+      if (!active || checking || document.visibilityState === 'hidden') return;
+      checking = true;
+      try {
+        const latest = await readShared(getToken);
+        if (!active) return;
+        if (latest.revision <= revisionRef.current) {
+          setMessage((current) => current === 'Could not check for shared updates. The app will try again automatically.' ? '' : current);
+          return;
+        }
+        if (modeRef.current !== 'shared' || busyRef.current) return;
+        if (JSON.stringify(storeRef.current) !== baselineRef.current) {
+          setMode('conflict');
+          setMessage('A newer shared version was saved while you were editing. Your draft is preserved; export it before loading the latest version.');
+          return;
+        }
+        setStore(latest.store);
+        setRevision(latest.revision);
+        setBaseline(JSON.stringify(latest.store));
+        setMessage('Loaded a newer shared version automatically.');
+      } catch (error) {
+        if (!active) return;
+        if (error instanceof WorkspaceRequestError && (error.status === 401 || error.status === 403)) {
+          setMode('denied');
+          setMessage('Your account no longer has access to this workspace.');
+        } else {
+          setMessage('Could not check for shared updates. The app will try again automatically.');
+        }
+      } finally {
+        checking = false;
+      }
+    };
+    const interval = window.setInterval(() => { void checkForUpdates(); }, refreshInterval);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') void checkForUpdates();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [busy, dirty, getToken, mode, revision]);
+
   return { store, setStore, mode, dirty, busy, message, storageError, save, reload };
 }

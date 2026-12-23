@@ -442,7 +442,7 @@
       "question": "Who owns the Decision Review app, meeting backups and shared records? Is browser-local storage sufficient?",
       "category": "Pilot and operations",
       "priority": "medium",
-      "context": "Current working assumption: The app supports a shared PostgreSQL workspace and local drafts. Vercel and Neon are proposed for hosting and storage. Firebase Authentication and server-side checks restrict shared workspace access to verified @maybeckhs.org accounts. School ownership and record handling remain pending.",
+      "context": "Current working assumption: The app supports a shared PostgreSQL workspace, automatically saves edits and checks for newer shared versions while open, and preserves local drafts during conflicting edits. Vercel and Neon are proposed for hosting and storage. Firebase Authentication and server-side checks restrict shared workspace access to verified @maybeckhs.org accounts. School ownership and record handling remain pending.",
       "options": ["Keep local drafts and backups", "Plan shared meeting storage"],
       "recommendation": "Review ownership, access and record handling with the school.",
       "suggestedOwner": "School program team",

@@ -2,469 +2,376 @@
   "version": 1,
   "decisions": [
     {
-      "id": "P01",
-      "title": "Who selects eligible tutors and tutees, confirms interest and provides orientation",
-      "question": "Who selects eligible tutors and tutees, confirms interest and provides orientation?",
-      "category": "Program and matching",
-      "priority": "medium",
-      "context": "Current working assumption: The school owns selection, eligibility and orientation.",
-      "options": [],
-      "recommendation": "The school owns selection, eligibility and orientation.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision P01 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "P02",
-      "title": "Who creates participant profiles, assigns roles and removes inactive participants",
-      "question": "Who creates participant profiles, assigns roles and removes inactive participants?",
-      "category": "Program and matching",
-      "priority": "medium",
-      "context": "Current working assumption: Project Managers coordinate the roster. One person may hold several roles.",
-      "options": [],
-      "recommendation": "Project Managers coordinate the roster. One person may hold several roles.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision P02 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "P03",
-      "title": "Who maintains availability and how should changes be reviewed",
-      "question": "Who maintains availability and how should changes be reviewed?",
-      "category": "Program and matching",
-      "priority": "medium",
-      "context": "Current working assumption: Participants edit availability and Project Managers coordinate changes.",
-      "options": [],
-      "recommendation": "Participants edit availability and Project Managers coordinate changes.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision P03 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "P04",
-      "title": "Can a tutee have multiple tutors for one subject",
-      "question": "Can a tutee have multiple tutors for one subject?",
-      "category": "Program and matching",
-      "priority": "medium",
-      "context": "Current working assumption: One active partnership per tutee and subject.",
-      "options": [],
-      "recommendation": "One active partnership per tutee and subject.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision P04 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "P05",
-      "title": "How many tutees may a tutor support? Are breaks or travel time required",
-      "question": "How many tutees may a tutor support? Are breaks or travel time required?",
-      "category": "Program and matching",
-      "priority": "medium",
-      "context": "Current working assumption: Multiple partnerships are allowed. Overlapping sessions are rejected, and no fixed cap or break is assumed.",
-      "options": [],
-      "recommendation": "Multiple partnerships are allowed. Overlapping sessions are rejected, and no fixed cap or break is assumed.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision P05 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "P06",
-      "title": "How should matches be prioritized and who approves changes",
-      "question": "How should matches be prioritized and who approves changes?",
-      "category": "Program and matching",
-      "priority": "medium",
-      "context": "Current working assumption: Rank by usable availability and let Project Managers approve eligible choices.",
-      "options": [],
-      "recommendation": "Rank by usable availability and let Project Managers approve eligible choices.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision P06 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S01",
-      "title": "What session durations, frequency limits, time zone and school-day restrictions apply",
-      "question": "What session durations, frequency limits, time zone and school-day restrictions apply?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: Program settings supply duration, frequency and time zone. Confirm school-specific limits.",
-      "options": [],
-      "recommendation": "Program settings supply duration, frequency and time zone. Confirm school-specific limits.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S01 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S02",
-      "title": "Who approves cancellations, time changes and recurring series changes",
-      "question": "Who approves cancellations, time changes and recurring series changes?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: Project Managers review requests. Recurring sessions have a defined end.",
-      "options": [],
-      "recommendation": "Project Managers review requests. Recurring sessions have a defined end.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S02 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S03",
-      "title": "What should happen when a participant declines or marks time unavailable",
-      "question": "What should happen when a participant declines or marks time unavailable?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: Record the response and notify the Project Manager through the schedule for review.",
-      "options": [],
-      "recommendation": "Record the response and notify the Project Manager through the schedule for review.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S03 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S04",
-      "title": "Are attendance confirmations required, and should actual attendance be recorded separately",
-      "question": "Are attendance confirmations required, and should actual attendance be recorded separately?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: Confirmation expresses intent to attend. Formal attendance tracking remains optional.",
-      "options": [],
-      "recommendation": "Confirmation expresses intent to attend. Formal attendance tracking remains optional.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S04 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S05",
-      "title": "Which Google account should own events, and who may manage that account",
-      "question": "Which Google account should own events, and who may manage that account?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: Calendar drafts are saved manually in the chosen Google account. Automatic sending is deferred.",
-      "options": [],
-      "recommendation": "Calendar drafts are saved manually in the chosen Google account. Automatic sending is deferred.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S05 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S06",
-      "title": "Who receives invitations, and how should calendar edits, cancellations and duplicates be handled",
-      "question": "Who receives invitations, and how should calendar edits, cancellations and duplicates be handled?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: The app is the session record. Manual exports and drafts do not synchronize changes.",
-      "options": [],
-      "recommendation": "The app is the session record. Manual exports and drafts do not synchronize changes.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S06 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S07",
-      "title": "Who may request a Meet link and who creates or distributes it",
-      "question": "Who may request a Meet link and who creates or distributes it?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: Participants may request one. A Project Manager records a manually created link.",
-      "options": [],
-      "recommendation": "Participants may request one. A Project Manager records a manually created link.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S07 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "S08",
-      "title": "Which reminders should be offered, when, and through which channels",
-      "question": "Which reminders should be offered, when, and through which channels?",
-      "category": "Scheduling and calendars",
-      "priority": "medium",
-      "context": "Current working assumption: Personal in-app reminders appear while the app is open. Calendar exports can include alarms.",
-      "options": [],
-      "recommendation": "Personal in-app reminders appear while the app is open. Calendar exports can include alarms.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision S08 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "V01",
-      "title": "Which school sign-in experience should students and Project Managers use, and who owns the roster",
-      "question": "Which school sign-in experience should students and Project Managers use, and who owns the roster?",
-      "category": "Student experience and privacy",
-      "priority": "medium",
-      "context": "Current working assumption: Fictional profile switching is for demonstrations. Private session access awaits school review.",
-      "options": [],
-      "recommendation": "Fictional profile switching is for demonstrations. Private session access awaits school review.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision V01 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "V02",
-      "title": "Who should see session details and be able to request changes or confirm attendance",
-      "question": "Who should see session details and be able to request changes or confirm attendance?",
-      "category": "Student experience and privacy",
-      "priority": "medium",
-      "context": "Current working assumption: The intended audience is the assigned tutor, assigned tutee and Project Managers.",
-      "options": [],
-      "recommendation": "The intended audience is the assigned tutor, assigned tutee and Project Managers.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision V02 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "V03",
-      "title": "How should a person with multiple roles move between views, and what happens after a role or partnership ends",
-      "question": "How should a person with multiple roles move between views, and what happens after a role or partnership ends?",
-      "category": "Student experience and privacy",
-      "priority": "medium",
-      "context": "Current working assumption: One profile supports multiple role views. The school needs to define changes and withdrawal.",
-      "options": [],
-      "recommendation": "One profile supports multiple role views. The school needs to define changes and withdrawal.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision V03 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
       "id": "V04",
-      "title": "What participant information is necessary, what may each role see, and what consent is required",
-      "question": "What participant information is necessary, what may each role see, and what consent is required?",
+      "title": "Student information and permission",
+      "question": "What information about students is truly needed, who may see it, and what permission is needed before collecting it?",
       "category": "Student experience and privacy",
-      "priority": "medium",
-      "context": "Current working assumption: Use fictional profiles until the school confirms requirements.",
-      "options": [],
-      "recommendation": "Use fictional profiles until the school confirms requirements.",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Use fictional profiles until the school confirms what information is necessary and what permission is required.",
+      "options": ["Use only the minimum information needed", "Collect additional information the school identifies as necessary", "Continue with fictional information until requirements are agreed"],
+      "recommendation": "Decide what is necessary before collecting real student information.",
       "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision V04 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
+      "tasks": ["Document the agreed information and permission requirements.", "Update access rules and tests to match the school decision."]
     },
     {
       "id": "V05",
-      "title": "How long should records be kept, and who handles correction or deletion requests",
-      "question": "How long should records be kept, and who handles correction or deletion requests?",
+      "title": "Record keeping and corrections",
+      "question": "How long should program records be kept, and who handles requests to correct or delete them?",
       "category": "Student experience and privacy",
-      "priority": "medium",
-      "context": "Current working assumption: No school retention period has been established.",
-      "options": [],
-      "recommendation": "No school retention period has been established.",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: The school has not set a retention period or named an owner for correction and deletion requests.",
+      "options": ["Set a school-approved retention period", "Review records on a schedule and decide case by case", "Do not store real participant records until a policy is set"],
+      "recommendation": "Agree on an owner and retention period before storing real participant records.",
       "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision V05 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
+      "tasks": ["Document the approved retention and correction process.", "Update record handling and tests."]
+    },
+    {
+      "id": "V01",
+      "title": "Sign-in and participant list",
+      "question": "How will students and Project Managers sign in, and who keeps the participant list up to date?",
+      "category": "Student experience and privacy",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Fictional profile switching is for demonstrations. Private session access awaits school review.",
+      "options": ["Use school-managed accounts", "Use verified school email addresses", "Keep demonstrations fictional until sign-in is agreed"],
+      "recommendation": "Confirm the sign-in approach and roster owner before enabling private student sessions.",
+      "suggestedOwner": "School technology team",
+      "tasks": ["Document the approved sign-in and roster process.", "Update account setup and access tests."]
+    },
+    {
+      "id": "V02",
+      "title": "Who can see and update session details",
+      "question": "Who may see each session's details, ask for a change, or confirm plans to attend?",
+      "category": "Student experience and privacy",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Session details are intended for the assigned tutor, assigned tutee and Project Managers.",
+      "options": ["Assigned tutor and tutee, with Project Managers", "Only the assigned tutor and tutee", "Another school-approved group"],
+      "recommendation": "Agree on who may see or change session details before a student pilot.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document who can view and update sessions.", "Update role access rules and tests."]
     },
     {
       "id": "V06",
-      "title": "What student information may appear in calendar invitations and shared links",
-      "question": "What student information may appear in calendar invitations and shared links?",
+      "title": "Student details in invitations and links",
+      "question": "What student information, if any, may appear in calendar invitations and shared links?",
       "category": "Student experience and privacy",
-      "priority": "medium",
-      "context": "Current working assumption: Review invitation contents and private session access before a real student pilot.",
-      "options": [],
-      "recommendation": "Review invitation contents and private session access before a real student pilot.",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Review invitation contents and private session access before a real student pilot.",
+      "options": ["Use only the minimum details needed to identify a session", "Include names but no other personal details", "Do not send invitations until the school approves their contents"],
+      "recommendation": "Review invitation and link contents before sharing them with students.",
       "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision V06 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
+      "tasks": ["Document approved invitation and link contents.", "Update calendar exports and privacy tests."]
     },
     {
-      "id": "O01",
-      "title": "Who owns hosting, billing and the deployment account? What budget is approved",
-      "question": "Who owns hosting, billing and the deployment account? What budget is approved?",
-      "category": "Pilot and operations",
-      "priority": "medium",
-      "context": "Current working assumption: Render is the proposed initial host. Costs in plan.md are estimates.",
-      "options": [],
-      "recommendation": "Render is the proposed initial host. Costs in plan.md are estimates.",
+      "id": "V03",
+      "title": "Role changes and ending a partnership",
+      "question": "What should happen when someone takes on or leaves a role or partnership, and how should they switch between views?",
+      "category": "Student experience and privacy",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: One profile can support several role views. The school needs to define role changes and withdrawal.",
+      "options": ["Keep one profile and update its roles", "Create a new profile when a role changes", "Review role and partnership changes with a Project Manager"],
+      "recommendation": "Agree how access changes when a role or partnership ends.",
       "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision O01 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "O02",
-      "title": "Who handles support, scheduling disputes, service problems and recovery",
-      "question": "Who handles support, scheduling disputes, service problems and recovery?",
-      "category": "Pilot and operations",
-      "priority": "medium",
-      "context": "Current working assumption: School and technical owners are to be named before the pilot.",
-      "options": [],
-      "recommendation": "School and technical owners are to be named before the pilot.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision O02 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "O03",
-      "title": "Who reviews pilot feedback and decides whether the pilot can launch",
-      "question": "Who reviews pilot feedback and decides whether the pilot can launch?",
-      "category": "Pilot and operations",
-      "priority": "medium",
-      "context": "Current working assumption: Review fictional workflows with representatives of all three roles using [the pilot guide](pilot-guide.md). School review remains pending.",
-      "options": [],
-      "recommendation": "Review fictional workflows with representatives of all three roles using [the pilot guide](pilot-guide.md). School review remains pending.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision O03 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "O04",
-      "title": "Which optional features are worth adding, such as goals, check-ins or partnership feedback",
-      "question": "Which optional features are worth adding, such as goals, check-ins or partnership feedback?",
-      "category": "Pilot and operations",
-      "priority": "medium",
-      "context": "Current working assumption: Defer optional features until the core workflow is validated.",
-      "options": [],
-      "recommendation": "Defer optional features until the core workflow is validated.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision O04 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "F01",
-      "title": "Who records actual attendance, which statuses count, and how are corrections handled",
-      "question": "Who records actual attendance, which statuses count, and how are corrections handled?",
-      "category": "Phase 6",
-      "priority": "medium",
-      "context": "Current working assumption: The preview lets a Project Manager choose present, absent or excused.",
-      "options": [],
-      "recommendation": "The preview lets a Project Manager choose present, absent or excused.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision F01 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "F02",
-      "title": "Who writes, reviews and completes goals, and what should a goal belong to",
-      "question": "Who writes, reviews and completes goals, and what should a goal belong to?",
-      "category": "Phase 6",
-      "priority": "medium",
-      "context": "Current working assumption: The preview uses one short tutee goal per partnership.",
-      "options": [],
-      "recommendation": "The preview uses one short tutee goal per partnership.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision F02 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "F03",
-      "title": "Who completes check-ins, when are they due, and who follows up",
-      "question": "Who completes check-ins, when are they due, and who follows up?",
-      "category": "Phase 6",
-      "priority": "medium",
-      "context": "Current working assumption: The preview offers a voluntary tutee response for a sample session.",
-      "options": [],
-      "recommendation": "The preview offers a voluntary tutee response for a sample session.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision F03 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "F04",
-      "title": "Who submits and reviews partnership feedback, and who sees it",
-      "question": "Who submits and reviews partnership feedback, and who sees it?",
-      "category": "Phase 6",
-      "priority": "medium",
-      "context": "Current working assumption: The preview offers a tutee response with three example choices.",
-      "options": [],
-      "recommendation": "The preview offers a tutee response with three example choices.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision F04 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
-    },
-    {
-      "id": "F05",
-      "title": "What information, retention period and correction process apply to each selected feature",
-      "question": "What information, retention period and correction process apply to each selected feature?",
-      "category": "Phase 6",
-      "priority": "medium",
-      "context": "Current working assumption: Preview entries are temporary fictional examples. No program records are stored.",
-      "options": [],
-      "recommendation": "Preview entries are temporary fictional examples. No program records are stored.",
-      "suggestedOwner": "School program team",
-      "tasks": [
-        "Review the approved decision F05 and identify affected workflows.",
-        "Update relevant project documentation and tests as needed."
-      ]
+      "tasks": ["Document role changes and partnership closure.", "Update account and access tests."]
     },
     {
       "id": "O05",
-      "title": "Decision Review ownership",
-      "question": "Who owns the Decision Review app, meeting backups and shared records? Is browser-local storage sufficient?",
+      "title": "Ownership of Decision Review records",
+      "question": "Who is responsible for the Decision Review app, its shared records and backups? Are records saved only in one person's browser enough?",
       "category": "Pilot and operations",
-      "priority": "medium",
-      "context": "Current working assumption: The app supports a shared PostgreSQL workspace, automatically saves edits and checks for newer shared versions while open, and preserves local drafts during conflicting edits. Vercel and Neon are proposed for hosting and storage. Firebase Authentication and server-side checks restrict shared workspace access to verified @maybeckhs.org accounts. School ownership and record handling remain pending.",
-      "options": ["Keep local drafts and backups", "Plan shared meeting storage"],
-      "recommendation": "Review ownership, access and record handling with the school.",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Shared database storage and automatic saving are proposed. School ownership and record handling remain pending.",
+      "options": ["Keep local drafts and backups", "Use school-approved shared storage", "Decide after naming the app and records owner"],
+      "recommendation": "Name an owner and agree where shared records and backups belong.",
       "suggestedOwner": "School program team",
-      "tasks": [
-        "Update the decision review plan with the agreed ownership and storage approach.",
-        "Update relevant documentation and tests."
-      ]
+      "tasks": ["Document the approved owner, storage and backup approach.", "Update setup and recovery instructions."]
     },
     {
       "id": "O06",
-      "title": "Decision Review sign-in policy",
-      "question": "Should Decision Review require verified email on the school domain or Google Workspace organization-level SSO?",
+      "title": "Who may sign in to Decision Review",
+      "question": "Should app access require a verified school email, or should it be limited to school-managed Google accounts?",
+      "category": "Pilot and operations",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: The prototype checks for a verified @maybeckhs.org email. This does not prove that an account is managed by the school.",
+      "options": ["Verified school email address", "School-managed Google accounts only", "Keep access limited to fictional demonstrations until decided"],
+      "recommendation": "Have the school confirm the sign-in rule and who grants or removes access.",
+      "suggestedOwner": "School technology team",
+      "tasks": ["Document the approved access rule and account owner.", "Update sign-in configuration and access tests."]
+    },
+    {
+      "id": "O01",
+      "title": "Hosting owner and budget",
+      "question": "Who owns and pays for the app's hosting, and what budget is approved?",
+      "category": "Pilot and operations",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Render is the proposed initial host. Costs in plan.md are estimates.",
+      "options": ["School owns the hosting account and budget", "Project team proposes an account for school approval", "Keep the app local until an owner and budget are agreed"],
+      "recommendation": "Confirm the account owner and budget before relying on a hosted pilot.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the approved hosting owner and budget.", "Update deployment and billing instructions."]
+    },
+    {
+      "id": "O02",
+      "title": "Support and recovery responsibilities",
+      "question": "Who should people contact about scheduling disputes or app problems, and who is responsible for restoring service or records?",
+      "category": "Pilot and operations",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: School and technical owners are to be named before the pilot.",
+      "options": ["Name a school contact and a technical backup", "Assign all support to a school team", "Keep the pilot closed until support and recovery owners are named"],
+      "recommendation": "Name support and recovery owners before a pilot begins.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document support contacts and recovery responsibilities.", "Test the approved backup and restore process."]
+    },
+    {
+      "id": "P01",
+      "title": "Choosing and preparing participants",
+      "question": "Who decides which tutors and tutees may join, confirms they want to take part, and provides orientation?",
+      "category": "Program and matching",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: The school owns participant selection, eligibility and orientation.",
+      "options": ["School selects participants and provides orientation", "School sets the rules and a Project Manager coordinates the process", "Keep participation fictional until responsibilities are agreed"],
+      "recommendation": "Keep participant eligibility and selection under school direction.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the approved participant selection and orientation process.", "Update participant workflow guidance."]
+    },
+    {
+      "id": "P02",
+      "title": "Keeping the participant list current",
+      "question": "Who creates participant profiles, keeps their roles current, and removes people who are no longer active?",
+      "category": "Program and matching",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Project Managers coordinate the roster. One person may hold several roles.",
+      "options": ["Project Managers maintain the list", "A school team maintains the list", "Participants request changes for a Project Manager to review"],
+      "recommendation": "Name a roster owner and a clear way to report changes.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document who maintains participant profiles and roles.", "Update participant setup and removal guidance."]
+    },
+    {
+      "id": "P04",
+      "title": "Number of tutors for one subject",
+      "question": "May a tutee work with one tutor or more than one tutor in the same subject at a time?",
+      "category": "Program and matching",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: A tutee has one active tutor per subject.",
+      "options": ["One active tutor per subject", "More than one active tutor per subject", "Decide case by case"],
+      "recommendation": "Discuss one active tutor per subject as a starting point.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the approved partnership rule.", "Update matching rules and tests."]
+    },
+    {
+      "id": "P05",
+      "title": "Tutor workload and time between sessions",
+      "question": "How many tutees may one tutor support, and should sessions include breaks or travel time?",
+      "category": "Program and matching",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Multiple partnerships are allowed. Overlapping sessions are rejected; no fixed cap or break is assumed.",
+      "options": ["Set a maximum number of tutees", "Allow multiple tutees and prevent schedule conflicts", "Set a limit and required breaks after discussion"],
+      "recommendation": "Set workload limits and breaks with the school rather than assuming a number.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document workload limits and required buffers.", "Update matching and scheduling tests."]
+    },
+    {
+      "id": "P06",
+      "title": "How tutor matches are chosen and approved",
+      "question": "What should make one tutor match a better fit than another, and who approves a match or a change?",
+      "category": "Program and matching",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Rank eligible matches by usable meeting times. Project Managers approve choices.",
+      "options": ["Prioritize the number of meeting times that work", "Use school-defined criteria", "Let a Project Manager review eligible choices case by case"],
+      "recommendation": "Agree on matching criteria and who approves a match before launch.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the approved matching and approval rules.", "Update match explanations and tests."]
+    },
+    {
+      "id": "S01",
+      "title": "Session length and allowed times",
+      "question": "How long should sessions be, how often may they happen, and what days, times and time zone should the app use?",
+      "category": "Scheduling and calendars",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Program settings supply session length, frequency and time zone. School-specific limits need confirmation.",
+      "options": ["Set program-wide session and scheduling rules", "Let a Project Manager set these for each program", "Decide the rules before scheduling begins"],
+      "recommendation": "Agree on time and frequency rules before scheduling real sessions.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document session length, frequency, time zone and allowed times.", "Update scheduling settings and tests."]
+    },
+    {
+      "id": "S02",
+      "title": "Approving schedule changes",
+      "question": "Who approves a cancellation, a time change, or a change to a repeating schedule?",
+      "category": "Scheduling and calendars",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Project Managers review requests. Repeating sessions have a defined end.",
+      "options": ["Project Manager approves changes", "Both participants agree and a Project Manager is notified", "School sets a different approval process"],
+      "recommendation": "Agree who reviews changes and how a repeating schedule ends.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the approved schedule-change process.", "Update scheduling workflows and tests."]
+    },
+    {
+      "id": "S03",
+      "title": "When someone cannot attend",
+      "question": "When someone declines a session or becomes unavailable, who should be told and what should happen next?",
+      "category": "Scheduling and calendars",
+      "priority": "high",
+      "context": "Working assumption, not school-approved: Record the response and notify a Project Manager through the schedule for review.",
+      "options": ["Notify the Project Manager to follow up", "Notify both participants and let them request a new time", "Use another school-approved process"],
+      "recommendation": "Agree who follows up so schedule changes are not missed.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the process for declines and unavailable times.", "Update schedule notifications and tests."]
+    },
+    {
+      "id": "P03",
+      "title": "Updating availability",
+      "question": "Who updates availability, and how should changes be shared and reviewed?",
+      "category": "Program and matching",
+      "priority": "medium",
+      "context": "Working assumption, not school-approved: Participants edit availability and Project Managers coordinate changes.",
+      "options": ["Participants update their own availability", "Participants request changes from a Project Manager", "Use a school-managed availability process"],
+      "recommendation": "Agree who can change availability and how updates are checked.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document availability ownership and review steps.", "Update availability guidance and tests."]
+    },
+    {
+      "id": "S05",
+      "title": "Calendar account owner",
+      "question": "Which calendar account should hold the program's events, and who may manage it?",
+      "category": "Scheduling and calendars",
+      "priority": "medium",
+      "context": "Working assumption, not school-approved: Calendar drafts are saved manually in the chosen Google account. Automatic sending is deferred.",
+      "options": ["A school-owned program account", "An individual organizer's account", "Continue with calendar drafts saved manually"],
+      "recommendation": "Choose an account owner before sending calendar invitations automatically.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the approved calendar owner and managers.", "Update calendar setup instructions."]
+    },
+    {
+      "id": "S06",
+      "title": "Calendar invitations and later changes",
+      "question": "Who should receive calendar invitations, and how should changes or cancellations be kept from creating duplicate events?",
+      "category": "Scheduling and calendars",
+      "priority": "medium",
+      "context": "Working assumption, not school-approved: The app is the session record. Manual exports and drafts do not synchronize changes.",
+      "options": ["Keep the app as the main session record and update calendars manually", "Choose a calendar process that keeps later changes in sync", "Decide who receives invitations before enabling them"],
+      "recommendation": "Agree who receives invitations and how changes reach everyone.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document invitation recipients and calendar change handling.", "Update calendar export or synchronization tests."]
+    },
+    {
+      "id": "S07",
+      "title": "Online meeting links",
+      "question": "Who may ask for an online meeting link, and who creates and shares it?",
+      "category": "Scheduling and calendars",
+      "priority": "medium",
+      "context": "Working assumption, not school-approved: Participants may request a link. A Project Manager records a link created manually.",
+      "options": ["Project Manager creates and shares requested links", "Participants may create links under school guidance", "Do not use meeting links until the school decides"],
+      "recommendation": "Agree who creates and shares links and who can see them.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document the approved meeting-link process.", "Update session details and access tests."]
+    },
+    {
+      "id": "S08",
+      "title": "Session reminders",
+      "question": "What reminders would be useful, when should they arrive, and how should people receive them?",
+      "category": "Scheduling and calendars",
+      "priority": "medium",
+      "context": "Working assumption, not school-approved: In-app reminders appear while the app is open. Calendar exports can include alarms.",
+      "options": ["In-app reminders", "Calendar reminders", "No reminders until participants and timing are agreed"],
+      "recommendation": "Ask which reminders are useful before adding new messages or channels.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document reminder timing and delivery choices.", "Update reminder settings and tests."]
+    },
+    {
+      "id": "S04",
+      "title": "Plans to attend and attendance records",
+      "question": "Should people confirm that they plan to attend, and should the program separately record who actually attended?",
+      "category": "Scheduling and calendars",
+      "priority": "medium",
+      "context": "Working assumption, not school-approved: A confirmation means someone plans to attend. Separate attendance tracking remains optional.",
+      "options": ["Keep plans to attend only", "Also record actual attendance", "Revisit attendance after the core pilot"],
+      "recommendation": "Keep a plan-to-attend confirmation distinct from an attendance record.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document whether attendance is recorded and by whom.", "Update attendance language and tests."]
+    },
+    {
+      "id": "O03",
+      "title": "Reviewing pilot feedback and readiness",
+      "question": "Who reviews feedback from the pilot and decides whether it is ready to launch?",
       "category": "Pilot and operations",
       "priority": "medium",
-      "context": "Current working assumption: The prototype uses Firebase Authentication and checks for a verified @maybeckhs.org email. This is not school approval or proof of Workspace membership.",
-      "options": ["Verified school-domain email", "Google Workspace organization-level SSO", "Review both with the school"],
-      "recommendation": "Have the school confirm the identity policy and who provisions or removes access.",
-      "suggestedOwner": "School technology team",
-      "tasks": [
-        "Confirm the approved sign-in policy and account-provisioning owner.",
-        "Update Firebase configuration and access-control tests to match the school decision."
-      ]
+      "context": "Working assumption, not school-approved: Review fictional workflows with representatives of all three roles using the pilot guide.",
+      "options": ["A school-designated review group", "Project Managers bring feedback to school leadership", "Continue testing fictional workflows until a review owner is named"],
+      "recommendation": "Name who reviews feedback and makes the go/no-go decision.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document pilot reviewers and launch criteria.", "Update the pilot guide with the approved process."]
+    },
+    {
+      "id": "O04",
+      "title": "Optional program features",
+      "question": "After the core workflow is tested, which optional features, if any, should the program consider adding?",
+      "category": "Pilot and operations",
+      "priority": "low",
+      "context": "Working assumption, not school-approved: Defer optional features until the core workflow is validated.",
+      "options": ["Keep the core workflow only", "Consider attendance, goals, check-ins or partnership feedback", "Choose optional features after pilot feedback"],
+      "recommendation": "Validate the core workflow before adding optional features.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Record which optional features the school selects or defers.", "Update the Phase 6 work plan."]
+    },
+    {
+      "id": "F01",
+      "title": "Recording and correcting attendance",
+      "question": "If actual attendance is recorded, who records it, what choices are needed, and how can a mistake be corrected?",
+      "category": "Phase 6 optional features",
+      "priority": "low",
+      "context": "Working assumption, not school-approved: The preview lets a Project Manager choose present, absent or excused.",
+      "options": ["Project Manager records attendance", "Participants confirm attendance", "Do not record attendance"],
+      "recommendation": "Decide whether actual attendance is needed before building a record for it.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document attendance roles, choices and corrections.", "Update the selected workflow and tests."]
+    },
+    {
+      "id": "F02",
+      "title": "Goals for tutoring",
+      "question": "Who sets and reviews goals, and should each goal be about a subject or a tutoring partnership?",
+      "category": "Phase 6 optional features",
+      "priority": "low",
+      "context": "Working assumption, not school-approved: The preview uses one short tutee goal per partnership.",
+      "options": ["Tutee suggests goals and tutor reviews them", "Tutor and tutee agree on goals together", "Do not add goals"],
+      "recommendation": "Agree who can see and update goals before adding them.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document goal ownership and review.", "Update the selected workflow and tests."]
+    },
+    {
+      "id": "F03",
+      "title": "Session check-ins",
+      "question": "Who answers session check-ins, when are they due, and who follows up on a response?",
+      "category": "Phase 6 optional features",
+      "priority": "low",
+      "context": "Working assumption, not school-approved: The preview offers a voluntary tutee response for a sample session.",
+      "options": ["Offer optional check-ins to tutees", "Ask both participants to check in", "Do not add check-ins"],
+      "recommendation": "Agree what happens after a response before collecting check-in information.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document who checks in and who follows up.", "Update the selected workflow and tests."]
+    },
+    {
+      "id": "F04",
+      "title": "Partnership feedback",
+      "question": "Who may give feedback about a tutoring partnership, who reviews it, and who can see it?",
+      "category": "Phase 6 optional features",
+      "priority": "low",
+      "context": "Working assumption, not school-approved: The preview offers a tutee response with three example choices.",
+      "options": ["Tutee may give private feedback to a Project Manager", "Both participants may give feedback", "Do not add partnership feedback"],
+      "recommendation": "Agree how concerns will be reviewed before collecting partnership feedback.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document feedback access and follow-up.", "Update the selected workflow and tests."]
+    },
+    {
+      "id": "F05",
+      "title": "Privacy for optional features",
+      "question": "For any optional feature the school chooses, what information is needed, who may see it, and how long is it kept?",
+      "category": "Phase 6 optional features",
+      "priority": "low",
+      "context": "Working assumption, not school-approved: Preview entries are temporary fictional examples. No program records are stored.",
+      "options": ["Decide privacy and record keeping separately for each chosen feature", "Do not collect optional-feature information", "Keep demonstrations fictional"],
+      "recommendation": "Set information, access and record-keeping rules before enabling an optional feature.",
+      "suggestedOwner": "School program team",
+      "tasks": ["Document information, access, retention and corrections for selected features.", "Update the selected workflow and tests."]
     }
   ]
 }
